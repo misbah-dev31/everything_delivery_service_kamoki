@@ -1,3 +1,4 @@
+import 'package:get_storage/get_storage.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 
@@ -12,6 +13,7 @@ class LoginScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final box= GetStorage();
     return Scaffold(
       backgroundColor: Colors.white,
 
@@ -210,18 +212,21 @@ class LoginScreen extends StatelessWidget {
 
       if (adminEmail == "admin@gmail.com" &&
           password == "123456") {
+            box.write('isloggedIn', true);
+              Get.toNamed('./admin_dashboard');
         Get.snackbar(
           "Success",
           "Login Successful",
         );
-        Get.toNamed('./admin_dashboard');
+      
+
       } else if (customerEmail == "customer@gmail.com" &&
           password == "123456") {
         Get.snackbar(
           "Success",
           "Login Successful",
         );
-        Get.toNamed('/customer_dashboard');
+        Get.toNamed('/customer_onboarding');
       } else if (riderEmail == "rider@gmail.com" &&
           password == "123456") {
         Get.snackbar(

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../admins/dashboard.dart';
+import '../admins/admin_dashboard.dart';
 
 class LoginScreen extends StatelessWidget {
   const LoginScreen({super.key});

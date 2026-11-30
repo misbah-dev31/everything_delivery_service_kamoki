@@ -1,4 +1,4 @@
-import 'package:every_thing_dilevery/screens/admins/dashboard.dart';
+import 'package:every_thing_dilevery/screens/admins/admin_dashboard.dart';
 import 'package:every_thing_dilevery/screens/authentication/login.dart';
 import 'package:every_thing_dilevery/screens/rider/rider%20dashboard.dart';
 import 'package:material_ui/material_ui.dart';

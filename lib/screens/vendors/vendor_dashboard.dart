@@ -1,4 +1,5 @@
-import 'package:every_thing_dilevery/screens/admins/dashboard.dart';
+import 'package:every_thing_dilevery/screens/admin/admin_dashboard.dart';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 
@@ -155,14 +156,14 @@ class VendorDashboard extends StatelessWidget {
                   Expanded(
                     child: GestureDetector(
                       onTap: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) => const
-                            AdminDashboard(),
+                        // Navigator.push(
+                        //   context,
+                        //   MaterialPageRoute(
+                        //     builder: (context) => const
+                        //     AdminDashboard(),
                           
-                          ),
-                        );
+                        //   ),
+                        // );
                         },
                         child: Column(
                       children:  [
@@ -188,14 +189,14 @@ class VendorDashboard extends StatelessWidget {
                   Expanded(
   child: GestureDetector(
     onTap: () {
-      Navigator.push(
-        context,
-        MaterialPageRoute(
-          builder: (context) =>
-          // after use
-              const AdminDashboard(),
-        ),
-      );
+      // Navigator.push(
+      //   context,
+      //   MaterialPageRoute(
+      //     builder: (context) =>
+      //     // after use
+      //         const AdminDashboard(),
+      //   ),
+      // );
     },
     child: Column(
       children: const [

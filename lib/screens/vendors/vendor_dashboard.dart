@@ -72,7 +72,7 @@ class VendorDashboard extends StatelessWidget {
                           SizedBox(height: 10),
                           Text(
                             '56',
-                            '56',
+                        
                             style: TextStyle(
                               fontSize: 25,
                               fontWeight: FontWeight.bold,
@@ -99,7 +99,7 @@ class VendorDashboard extends StatelessWidget {
                           SizedBox(height: 10),
                           Text(
                             'Rs. 28.8k',
-                            'Rs. 28.8k',
+                      
                             style: TextStyle(
                               fontSize: 25,
                               fontWeight: FontWeight.bold,

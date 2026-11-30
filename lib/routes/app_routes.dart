@@ -2,6 +2,7 @@ import 'package:every_thing_dilevery/routes/auth_middleware.dart';
 import 'package:every_thing_dilevery/screens/admin/admin_dashboard.dart';
 import 'package:every_thing_dilevery/screens/customer/customer_onboarding.dart';
 import 'package:every_thing_dilevery/screens/splash_screen.dart';
+import 'package:every_thing_dilevery/screens/vendors/vendor_dashboard.dart';
 import 'package:get/get.dart';
 import 'package:every_thing_dilevery/screens/authentication/login.dart';
 

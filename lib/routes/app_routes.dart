@@ -10,16 +10,21 @@ class AppRoutes  {
     static const  splash_screen='/splash_screen';
     static const  vendor_dashboard='/vendor_dashboard';
     static final pages=[
-        GetPage(name: login, 
-        page: ()=>LoginScreen()),
+        GetPage(
+          name: login, 
+          page: ()=>LoginScreen()),
 
-GetPage(name: admin_dashboard, 
-        page: ()=>AdminDashboard()),
+        GetPage(
+          name: admin_dashboard, 
+          page: ()=>AdminDashboard()),
         
-        GetPage(name: splash_screen, 
-        page: ()=>SplashScreen()),
-         GetPage(name: vendor_dashboard , 
-        page: ()=>VendorDashboard()),
+        GetPage(
+          name: splash_screen, 
+          page: ()=>SplashScreen()),
+
+         GetPage(
+          name: vendor_dashboard , 
+          page: ()=>VendorDashboard()),
     ];
 
 }

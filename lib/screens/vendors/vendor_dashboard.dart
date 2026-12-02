@@ -1,11 +1,19 @@
 import 'package:every_thing_dilevery/screens/admin/admin_dashboard.dart';
-
+import 'vendor_drawer.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 
 
-class VendorDashboard extends StatelessWidget {
+class VendorDashboard extends StatefulWidget {
+
   const VendorDashboard({super.key});
+
+  @override
+  State<VendorDashboard> createState() => _VendorDashboardState();
+}
+
+class _VendorDashboardState extends State<VendorDashboard> {
+  bool isOpen = true;
 
   @override
   Widget build(BuildContext context) {
@@ -29,6 +37,7 @@ class VendorDashboard extends StatelessWidget {
           SizedBox(width: 15),
         ],
       ),
+      drawer: const VendorDrawer(),
 
       body: SingleChildScrollView(
         child: Padding(
@@ -71,10 +80,17 @@ class VendorDashboard extends StatelessWidget {
                           Text("Today's Orders"),
                           SizedBox(height: 10),
                           Text(
-                            '56',
+                            '28',
                             style: TextStyle(
                               fontSize: 25,
                               fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                           Text(
+                            '+12% from yesterday',
+                            style: TextStyle(color: Colors.green,
+                              fontSize: 15,
+                              fontWeight: FontWeight.w500,
                             ),
                           ),
                         ],
@@ -97,10 +113,17 @@ class VendorDashboard extends StatelessWidget {
                           Text("Today's Revenue"),
                           SizedBox(height: 10),
                           Text(
-                            'Rs. 28.8k',
+                            'Rs. 34.8k',
                             style: TextStyle(
-                              fontSize: 25,
+                              fontSize: 15,
                               fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                           Text(
+                            '8.4% this week',
+                            style: TextStyle(color: Colors.green,
+                              fontSize: 15,
+                              fontWeight: FontWeight.w500,
                             ),
                           ),
                         ],
@@ -119,21 +142,40 @@ class VendorDashboard extends StatelessWidget {
                   color: Colors.black,
                   borderRadius: BorderRadius.circular(20),
                 ),
-                child: const Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+                child: Row(
                   children: [
-                    Text(
-                      'Restaurant Status',
-                      style: TextStyle(color: Colors.white),
+                    Expanded(
+                    child:  Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Restaurant Status',
+                          style: TextStyle(color: Colors.white),
+                        ),
+                        SizedBox(height: 10),
+                        Text(
+                          'Open and accepting orders',
+                          style: TextStyle(
+                            color: Colors.orange,
+                            fontSize: 17,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ],
                     ),
-                    SizedBox(height: 10),
-                    Text(
-                      'Open and accepting orders',
-                      style: TextStyle(
-                        color: Colors.orange,
-                        fontSize: 17,
-                        fontWeight: FontWeight.bold,
-                      ),
+                    ),
+                    Switch(
+                      value: isOpen,
+                      activeThumbColor: Colors.white, // gol button ka color
+                      activeTrackColor: Colors.orange, // peeche wala orange color
+                      inactiveThumbColor: Colors.white,
+                      inactiveTrackColor: Colors.grey,
+                      onChanged: (value) {
+                      setState(() {
+                      isOpen = value;
+                    }
+                    );
+                   },
                     ),
                   ],
                 ),
@@ -171,6 +213,14 @@ class VendorDashboard extends StatelessWidget {
                             color: Colors.orange, size: 35),
                         SizedBox(height: 8),
                         Text('Incoming Orders'),
+                         Text(
+                            '4 need attention',
+                            
+                            style: TextStyle(color: Colors.orange,
+                              fontSize: 15,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
                       ],
                     ),
                     ),
@@ -183,6 +233,14 @@ class VendorDashboard extends StatelessWidget {
                             color: Colors.orange, size: 35),
                         SizedBox(height: 8),
                         Text('Manage Menu'),
+                         Text(
+                            '24 active items',
+                            
+                            style: TextStyle(color: Colors.green,
+                              fontSize: 15,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
                       ],
                     ),
                   ),

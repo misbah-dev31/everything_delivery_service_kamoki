@@ -23,7 +23,7 @@ class AppRoutes  {
           page: ()=>SplashScreen()),
 
          GetPage(
-          name: vendor_dashboard , 
+          name: vendor_dashboard,
           page: ()=>VendorDashboard()),
     ];
 

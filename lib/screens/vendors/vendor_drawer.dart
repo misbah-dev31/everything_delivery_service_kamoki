@@ -1,142 +1,84 @@
 import 'package:material_ui/material_ui.dart';
+import 'manage_menu.dart';
 
 class VendorDrawer extends StatelessWidget {
-  const VendorDrawer({super.key});
+  final bool isPermanent;
+  const VendorDrawer({super.key, this.isPermanent = false});
 
   @override
   Widget build(BuildContext context) {
-    return Drawer(
-      backgroundColor: Colors.white,
-
-      child: ListView(
-        padding: EdgeInsets.zero,
+    Widget drawerContent = Container(
+      color: Colors.white,
+      child: Column(
         children: [
-          DrawerHeader(
-            decoration: const BoxDecoration(
-              color: Color(0xFF302D2E),
-            ),
-
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.all(16),
+            color: const Color.fromARGB(255, 28, 26, 26),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
               children: const [
                 CircleAvatar(
-                  radius: 28,
-                  backgroundColor: Color(0xFFF5822A),
-                  child: Icon(
-                    Icons.restaurant,
-                    color: Colors.white,
-                    size: 30,
-                  ),
+                  backgroundColor: Colors.orange,
+                  child: Icon(Icons.store, color: Colors.white),
                 ),
-
-                SizedBox(height: 12),
-
+                SizedBox(height: 10),
                 Text(
-                  'Everything Delivery service',
+                  "Everything Delivery service",
                   style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
-                  ),
+                      color: Colors.white,
+                      fontSize: 15,
+                      fontWeight: FontWeight.bold),
                 ),
-
+                SizedBox(height: 4),
                 Text(
-                  'Vendor Panel',
-                  style: TextStyle(
-                    color: Colors.white70,
-                  ),
+                  "Vendor Panel",
+                  style: TextStyle(color: Colors.orange, fontSize: 14),
                 ),
               ],
             ),
           ),
-
-          ListTile(
-            leading: const Icon(Icons.dashboard, color: Colors.orange),
-            title: const Text('Dashboard'),
+           
+            ListTile(
+            leading: Icon(Icons.dashboard, color: Colors.orange),
+            title: Text('Dashboard'),
+          ),
+            ListTile(
+            leading: Icon(Icons.restaurant_menu,color: Colors.orange,),
+            title: Text('Manage Menu'),
             onTap: () {
               Navigator.pop(context);
-            },
-          ),
-
-         ListTile(
-           leading: Icon(Icons.receipt_long, color: Colors.orange),
-           title: Text('Manage Orders'),
-           onTap: () {
-    //         Navigator.push(
-    //         context,
-    //         MaterialPageRoute(
-    //         builder: (context) => ManageOrders(),
-    //        ),
-    // );
-  },
-),
-
-          ListTile(
-            leading: const Icon(Icons.restaurant_menu, color: Colors.orange),
-            title: const Text('Manage Menu'),
-            onTap: () {
-          //     Navigator.push(
-          //   context,
-          //   MaterialPageRoute(
-          //   builder: (context) => ManageMenu(),
-          //  ),
-          // ); 
-            },
-          ),
-
-          ListTile(
-            leading: const Icon(Icons.store, color: Colors.orange),
-            title: const Text('Restaurant Profile'),
-            onTap: () {
-          //   Navigator.push(
-          //   context,
-          //   MaterialPageRoute(
-          //   builder: (context) => RestaurantProfile(),
-          //  ),
-          // );   
-            },
-          ),
-          
-          ListTile(
-            leading: const Icon(Icons.analytics, color: Colors.orange),
-            title: const Text('Sales Analytics'),
-            onTap: () {
-             
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) =>
+                  ManageMenu(),
+                 )
+              );
             },
           ),
             ListTile(
-            leading: const Icon(Icons.history, color: Colors.orange),
-            title: const Text('Order History'),
-            onTap: () {
-             
-            },
+            leading: Icon(Icons.receipt_long,color: Colors.orange,),
+            title: Text('Manage Orders'),
           ),
             ListTile(
-            leading: const Icon(Icons.person_2_outlined, color: Colors.orange),
-            title: const Text('Profile'),
-            onTap: () {
-             
-            },
+            leading: Icon(Icons.store,color: Colors.orange,),
+            title: Text('Restaurant Profile'),
           ),
             ListTile(
-            leading: const Icon(Icons.settings, color: Colors.orange),
-            title: const Text('Settings'),
-            onTap: () {
-             
-            },
-          ),
-
-          const Divider(),
-
-          ListTile(
-            leading: const Icon(Icons.logout, color: Colors.deepOrange),
-            title: const Text('Logout'),
-            onTap: () {
-              Navigator.pop(context);
-            },
+            leading: Icon(Icons.logout, color: Colors.red),
+            title: Text('Logout'),
           ),
         ],
       ),
     );
+
+    
+    if (isPermanent) {
+      return drawerContent;
+    } else {
+      return Drawer(child: drawerContent);
+    }
   }
 }
